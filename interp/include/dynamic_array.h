@@ -12,8 +12,13 @@
         uint64_t  inc_size;                                                      \
     } DynArray_##name;                                                           \
 
+#define FORWARD_DYNARRAY(name,T)                                          \
+    void add_##T##_to_array(DynArray_##name* array, T item);              \
+    DynArray_##name* name##_array_create(uint64_t starting_size);         \
+    void name##_array_destroy(DynArray_##name* array);                    \
+
 #define IMPL_DYNARRAY(name,T)                                                    \
-    static void add_##T##_to_array(DynArray_##name* array, T item) {             \
+    void add_##T##_to_array(DynArray_##name* array, T item) {                    \
         if (array->num_items == array->capacity) {                               \
             uint64_t new_capacity = array->capacity + array->inc_size;           \
             T* new_items = realloc(array->items, sizeof(T) * new_capacity);      \
@@ -28,7 +33,7 @@
         array->items[array->num_items++] = item;                                 \
     }                                                                            \
                                                                                  \
-    static DynArray_##name* name##_array_create(uint64_t starting_size) {        \
+    DynArray_##name* name##_array_create(uint64_t starting_size) {               \
         DynArray_##name* array = malloc(sizeof(DynArray_##name));                \
         if (array == NULL) {                                                     \
             perror("failed to alloc dynamic array struct");                      \
@@ -47,7 +52,7 @@
         return array;                                                            \
     }                                                                            \
                                                                                  \
-    static void name##_array_destroy(DynArray_##name* array) {                   \
+    void name##_array_destroy(DynArray_##name* array) {                          \
         free(array->items);                                                      \
         free(array);                                                             \
     }

@@ -6,12 +6,9 @@
 #include "token_type.h"
 #include "tokens.h"
 
-typedef Token* TokenPtr;
-DEFINE_DYNARRAY(Scanner, TokenPtr);
-
 typedef struct
 {
-    DynArray_Scanner* tokens;
+    DynArray_Tokens* tokens;
 
     const char* end;
     const char* start;
@@ -21,8 +18,6 @@ typedef struct
 } Scanner;
 
 Scanner scanner;
-
-IMPL_DYNARRAY(Scanner, TokenPtr);
 
 static bool is_at_end() {
     return *scanner.current == '\0';
@@ -280,7 +275,7 @@ static void scan_token() {
 }
 
 void scanner_init(uint64_t source_size, const char* source) {
-    scanner.tokens = Scanner_array_create(source_size);
+    scanner.tokens = Tokens_array_create(source_size);
 
     scanner.end = source_size + source;
     scanner.current = source;
@@ -294,7 +289,7 @@ void scanner_destroy() {
         token_destroy(scanner.tokens->items[i]);
     }
 
-    Scanner_array_destroy(scanner.tokens);
+    Tokens_array_destroy(scanner.tokens);
 }
 
 bool scan_tokens() {

@@ -4,6 +4,8 @@
 
 #include "tokens.h"
 
+IMPL_DYNARRAY(Tokens, TokenPtr);
+
 // Tokens must be freed
 Token* token_create(TokenType type, const char* lexeme, const char* literal, int line) {
     Token* token = malloc(sizeof(Token));
