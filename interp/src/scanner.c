@@ -285,6 +285,10 @@ void scanner_init(uint64_t source_size, const char* source) {
 }
 
 void scanner_destroy() {
+    if ( scanner.tokens == NULL ) {
+        return;
+    }
+
     for ( int i = 0; i < scanner.tokens->num_items; i++ ) {
         token_destroy(scanner.tokens->items[i]);
     }
