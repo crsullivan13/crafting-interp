@@ -4,5 +4,6 @@
 #include "tokens.h"
 
 void parser_init(DynArray_Tokens* tokens);
+void parser_destroy();
 
 #endif

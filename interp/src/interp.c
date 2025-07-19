@@ -4,6 +4,7 @@
 
 #include "program.h"
 #include "scanner.h"
+#include "parser.h"
 
 #define DEFAULT_PROG_ARRAY_SIZE 100
 
@@ -13,13 +14,15 @@ static void run(char* bytes, uint64_t size) {
     // Add scanner code here when have it
     scanner_init(size, bytes);
     had_error = scan_tokens();
+    parser_init(scanner_get_token_array()); // TO PONDER: is this really the best way to do this?
 
     // for ( int i = 0; i < size; i++ ) {
     //     printf("%c", bytes[i]);
     // }
     // printf("\n");
 
-    scanner_destroy();    
+    scanner_destroy();
+    parser_destroy();
 }
 
 void interp_run_file(char* file) {

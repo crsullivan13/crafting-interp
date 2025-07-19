@@ -4,7 +4,6 @@
 #include "util.h"
 #include "dynamic_array.h"
 #include "token_type.h"
-#include "tokens.h"
 
 typedef struct
 {
@@ -313,4 +312,12 @@ bool scan_tokens() {
     add_TokenPtr_to_array(scanner.tokens, token_create(TOKEN_EOF, "\0", NULL, scanner.line));
 
     return scanner.had_error;
+}
+
+// Intended for passing ownership of the token array
+// Caller must free the returned array of tokens
+DynArray_Tokens* scanner_get_token_array() {
+    DynArray_Tokens* temp = scanner.tokens;
+    scanner.tokens = NULL;
+    return temp;
 }
