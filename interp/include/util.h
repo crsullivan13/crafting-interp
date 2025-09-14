@@ -22,11 +22,11 @@ static inline char* substr(const char* start, const char* end) {
     return sub;
 }
 
-static inline void report(int line, char* where, char* message) {
+static inline void report(int line, const char* where, const char* message) {
     fprintf(stderr, "[line %d] ERROR%s: %s\n", line, where, message);
 }
 
-static inline void error(int line, char* message) {
+static inline void error(int line, const char* message) {
     report(line, "", message);
 }
 

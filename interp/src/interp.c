@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "ast_printer.h"
 #include "program.h"
 #include "scanner.h"
 #include "parser.h"
@@ -15,7 +16,9 @@ static void run(char* bytes, uint64_t size) {
     scanner_init(size, bytes);
     had_error = scan_tokens();
     parser_init(scanner_get_token_array()); // TO PONDER: is this really the best way to do this?
-
+    Expr* expr = parse();
+    print(expr);
+    free_expr(expr);
     // for ( int i = 0; i < size; i++ ) {
     //     printf("%c", bytes[i]);
     // }
